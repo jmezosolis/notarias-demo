@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel de contactos</title>
+<style>
+:root{--navy:#162843;--blue:#3d8fd6;--tint:#e5f1fb;--bg:#f5f7fa}
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:#1c2430}
+header{background:var(--navy);color:#fff;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header .brand{display:flex;align-items:center;gap:12px}
+header h1{font-size:18px;margin:0;font-weight:600}
+header a{color:#a8d4f0;font-size:14px;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.st{background:#fff;border:1px solid #dde4ee;border-radius:10px;padding:14px 16px}
+.st b{display:block;font-size:28px;color:var(--navy);line-height:1.1}.st span{font-size:13px;color:#5b6675}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.bar input,.bar select{padding:9px 12px;border:1px solid #cfd8e4;border-radius:8px;font-size:14.5px;background:#fff}
+.bar input{flex:1;min-width:180px}
+a.b,button.b{text-decoration:none;display:inline-block}
+.brand .t{border-left:1px solid rgba(255,255,255,.4);padding-left:12px;line-height:1.25}.brand .t b{display:block;font-size:14px;letter-spacing:.2em;font-weight:600}.brand .t span{display:block;font-size:10px;letter-spacing:.12em}
+a.b{background:var(--navy);color:#fff;border-radius:8px;padding:9px 14px;font-size:14px}a.b.o{background:#fff;color:var(--navy);border:1px solid #cfd8e4}
+button.b{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:9px 14px;font-size:14px;cursor:pointer}
+button.b.o{background:#fff;color:var(--navy);border:1px solid #cfd8e4}
+button.b.r{background:#fff;color:#b3261e;border:1px solid #e7bdb9}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #dde4ee;border-radius:10px;overflow:hidden;font-size:14.5px}
+th{background:#eef2f7;text-align:left;padding:10px 12px;font-weight:600;color:#39434f}
+td{padding:10px 12px;border-top:1px solid #edf1f6;vertical-align:top}
+tr.row{cursor:pointer}tr.row:hover td{background:#f8fafc}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:600}
+.nuevo{background:#fde8c8;color:#7a4a00}.contactado{background:var(--tint);color:#14507f}.cerrado{background:#d9f2e1;color:#14602d}.descartado{background:#e8eaee;color:#555}
+tr.det td{background:#f8fafc}
+.det .g{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.det textarea{width:100%;min-height:70px;padding:8px;border:1px solid #cfd8e4;border-radius:8px;font:14px inherit}
+.det .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.det a.b{text-decoration:none;display:inline-block}
+.empty{text-align:center;padding:40px 10px;color:#5b6675;background:#fff;border:1px dashed #cfd8e4;border-radius:10px}
+.login{max-width:340px;margin:90px auto;background:#fff;border:1px solid #dde4ee;border-radius:12px;padding:26px;text-align:center}
+.login input{width:100%;padding:11px;margin:12px 0;border:1px solid #cfd8e4;border-radius:8px;font-size:16px;text-align:center}
+.note{font-size:12.5px;color:#6b7684;margin-top:14px}
+@media(max-width:760px){.det .g{grid-template-columns:1fr}.hide-m{display:none}}
+</style>
+</head>
+<body>
+<div id="login" class="login">
+  <h2 style="margin:0;color:#162843">Panel de contactos</h2>
+  <p style="color:#5b6675;margin:6px 0 0">Acceso para la notaría</p>
+  <input id="pin" type="password" inputmode="numeric" placeholder="Código de acceso" autocomplete="off">
+  <button class="b" id="entrar" style="width:100%">Entrar</button>
+  <div id="lerr" style="color:#b3261e;font-size:13px;min-height:18px;margin-top:8px"></div>
+  <p class="note">Demostración: el código está en <code>config.js</code> (premium.panel.pin). En producción se usa inicio de sesión real.</p>
+</div>
+
+<div id="app" hidden>
+<header>
+  <div style="display:flex;align-items:center;gap:16px"><div class="brand logo" style="display:flex;align-items:center;gap:12px;color:#fff"></div><h1>Panel de contactos</h1></div>
+  <div><a href="sitio.html">← Sitio</a> &nbsp; <a href="index.html">Cotizador</a> &nbsp; <a href="#" id="salir">Salir</a></div>
+</header>
+<div class="wrap">
+  <div class="stats" id="stats"></div>
+  <div class="bar">
+    <input id="busca" placeholder="Buscar por nombre, teléfono o trámite…">
+    <select id="fe"><option value="">Todos los estados</option><option>nuevo</option><option>contactado</option><option>cerrado</option><option>descartado</option></select>
+    <select id="fo"><option value="">Todos los orígenes</option></select>
+    <button class="b o" id="csv">Exportar CSV</button>
+    <button class="b o" id="demo">Cargar ejemplos</button>
+  </div>
+  <div id="lista"></div>
+  <p class="note">Demostración: los contactos se guardan en este navegador. En producción se guardan en una base de datos y llegan desde cualquier dispositivo.</p>
+</div>
+</div>
+
+<script src="config.js"></script>
+<script src="brand.js"></script>
+<script src="leads.js"></script>
+<script>
+(function(){
+  const C=CONFIG,N=C.notaria,$=id=>document.getElementById(id);
+  const PIN=String(((C.premium||{}).panel||{}).pin||"1234");
+  const fmt=n=>n?Number(n).toLocaleString("es-MX",{style:"currency",currency:"MXN",maximumFractionDigits:0}):"—";
+  const fecha=iso=>new Date(iso).toLocaleString("es-MX",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
+  const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  let abierto=null;
+  const ok=()=>{try{return sessionStorage.getItem("panel_ok")==="1"}catch(e){return false}};
+  function entrar(){$("login").hidden=true;$("app").hidden=false;pintar()}
+  $("entrar").onclick=()=>{if($("pin").value===PIN){try{sessionStorage.setItem("panel_ok","1")}catch(e){}entrar()}else $("lerr").textContent="Código incorrecto."};
+  $("pin").onkeydown=e=>{if(e.key==="Enter")$("entrar").click()};
+  $("salir").onclick=e=>{e.preventDefault();try{sessionStorage.removeItem("panel_ok")}catch(x){}location.reload()};
+  if(ok())entrar();
+
+  function filtrados(){
+    const t=$("busca").value.toLowerCase(),e=$("fe").value,o=$("fo").value;
+    return Leads.all().filter(l=>(!e||l.estado===e)&&(!o||l.origen===o)&&(!t||[l.nombre,l.telefono,l.correo,l.tramite].join(" ").toLowerCase().includes(t)));
+  }
+  function pintar(){
+    const all=Leads.all(),sem=Date.now()-7*864e5;
+    const nuevos=all.filter(l=>l.estado==="nuevo").length,cerr=all.filter(l=>l.estado==="cerrado").length;
+    const pot=all.filter(l=>l.estado!=="descartado"&&l.monto).reduce((s,l)=>s+Number(l.monto),0);
+    $("stats").innerHTML=[["Contactos",all.length],["Nuevos sin atender",nuevos],["Últimos 7 días",all.filter(l=>new Date(l.fecha)>sem).length],["Cerrados",cerr],["Monto cotizado",fmt(pot)]].map(([a,b])=>`<div class="st"><b>${b}</b><span>${a}</span></div>`).join("");
+    const os=[...new Set(all.map(l=>l.origen))],cur=$("fo").value;
+    $("fo").innerHTML='<option value="">Todos los orígenes</option>'+os.map(o=>`<option${o===cur?" selected":""}>${esc(o)}</option>`).join("");
+    const L=filtrados();
+    if(!L.length){$("lista").innerHTML=`<div class="empty">${all.length?"Sin resultados con esos filtros.":"Aún no hay contactos. Aparecerán aquí cuando alguien use el cotizador, el formulario de contacto o el asistente. También puede cargar ejemplos."}</div>`;return}
+    $("lista").innerHTML=`<table><tr><th>Fecha</th><th>Nombre</th><th>Teléfono</th><th class="hide-m">Trámite</th><th class="hide-m">Origen</th><th>Estado</th></tr>`+
+      L.map(l=>`<tr class="row" data-id="${l.id}"><td>${fecha(l.fecha)}</td><td><b>${esc(l.nombre)}</b></td><td>${esc(l.telefono)}</td><td class="hide-m">${esc(l.tramite||"—")}</td><td class="hide-m">${esc(l.origen)}</td><td><span class="tag ${l.estado}">${l.estado}</span></td></tr>`+
+      (abierto===l.id?`<tr class="det"><td colspan="6"><div class="g"><div><b>Detalle</b><br>Correo: ${esc(l.correo||"—")}<br>Monto estimado: ${fmt(l.monto)}<br>Mensaje: ${esc(l.mensaje||"—")}</div>
+      <div><b>Estado</b> <select data-est="${l.id}">${["nuevo","contactado","cerrado","descartado"].map(s=>`<option${s===l.estado?" selected":""}>${s}</option>`).join("")}</select><br><br><b>Notas internas</b><textarea data-nota="${l.id}">${esc(l.notas)}</textarea>
+      <div class="acts"><a class="b" target="_blank" rel="noopener" href="https://wa.me/52${esc(String(l.telefono).replace(/\D/g,"").slice(-10))}?text=${encodeURIComponent("Hola "+l.nombre+", le escribimos de "+N.nombre+" sobre su solicitud.")}">WhatsApp</a><a class="b o" href="tel:${esc(l.telefono)}">Llamar</a><button class="b r" data-del="${l.id}">Eliminar</button></div></div></div></td></tr>`:"")).join("")+"</table>";
+  }
+  $("lista").onclick=e=>{
+    const d=e.target.closest("[data-del]");if(d){if(confirm("¿Eliminar este contacto?")){Leads.remove(d.dataset.del);abierto=null;pintar()}return}
+    if(e.target.closest("select,textarea,a"))return;
+    const r=e.target.closest("tr.row");if(r){abierto=abierto===r.dataset.id?null:r.dataset.id;pintar()}
+  };
+  $("lista").onchange=e=>{
+    if(e.target.dataset.est){Leads.update(e.target.dataset.est,{estado:e.target.value});pintar()}
+    if(e.target.dataset.nota){Leads.update(e.target.dataset.nota,{notas:e.target.value})}
+  };
+  ["busca","fe","fo"].forEach(i=>$(i).oninput=pintar);
+  $("csv").onclick=()=>{const b=new Blob([Leads.csv()],{type:"text/csv;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="contactos.csv";a.click()};
+  $("demo").onclick=()=>{
+    const d=864e5,ej=[
+      ["Laura Pérez","9991112233","laura@ejemplo.com","Compraventa de inmueble",3200000,"cotizador","nuevo",0],
+      ["Carlos Ramírez","9992223344","","Testamento",9800,"asistente (cotización)","nuevo",1],
+      ["Ana Martínez","9993334455","ana@ejemplo.com","Donación",1500000,"cotizador","contactado",3],
+      ["Jorge Canul","9994445566","","","", "asistente","contactado",5],
+      ["Sofía Chan","9995556677","sofia@ejemplo.com","","","formulario de contacto","cerrado",9]];
+    ej.slice().reverse().forEach(x=>{const r=Leads.save({origen:x[5],nombre:x[0],telefono:x[1],correo:x[2],tramite:x[3],monto:x[4],mensaje:"Contacto de ejemplo",estado:x[6]});Leads.update(r.id,{fecha:new Date(Date.now()-x[7]*d).toISOString()})});
+    pintar();
+  };
+})();
+</script>
+</body>
+</html>
