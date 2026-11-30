@@ -20,7 +20,7 @@ const stars=n=>"★".repeat(n)+"☆".repeat(5-n);
 
 /* Encabezado */
 $("hdr").innerHTML=`<a class="logo brand" href="sitio.html" id="brand-top"></a>
-<nav id="nav"><a href="${base}#nosotros">NOSOTROS</a><a href="${base}#servicios">SERVICIOS</a><a href="blog.html">BLOG</a><a href="${base}#contacto">CONTACTO</a><a class="cta-n" href="index.html">COTIZADOR</a></nav>
+<nav id="nav"><a href="${base}#nosotros">NOSOTROS</a><a href="${base}#servicios">SERVICIOS</a><a href="#" data-asistente>ASISTENTE IA</a><a href="blog.html">BLOG</a><a href="${base}#contacto">CONTACTO</a><a class="cta-n" href="index.html">COTIZADOR</a></nav>
 <button class="burger" id="burger" aria-label="Menú">☰</button>`;
 $("brand-top").innerHTML=brandHTML(false);$("brand-top").setAttribute("aria-label",N.nombre);
 $("burger").onclick=()=>$("nav").classList.toggle("open");

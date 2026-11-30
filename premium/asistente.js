@@ -29,7 +29,7 @@
 #asi{font-family:Poppins,Roboto,system-ui,sans-serif}
 #asi .fab{position:fixed;right:20px;bottom:76px;z-index:60;border:0;border-radius:999px;background:var(--navy,#162843);color:#fff;padding:13px 20px;font:600 15px Poppins,sans-serif;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.35);display:flex;gap:8px;align-items:center}
 #asi .fab i{width:9px;height:9px;border-radius:50%;background:#4cd37b;display:block}
-#asi .abox{padding:0;margin:0;position:fixed;right:20px;bottom:76px;z-index:61;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100vh - 110px));background:#fff;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.4);display:none;flex-direction:column;overflow:hidden;color:#1c2430}
+#asi .abox{padding:0;margin:0;position:fixed;right:20px;top:84px;z-index:61;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100vh - 110px));background:#fff;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.4);display:none;flex-direction:column;overflow:hidden;color:#1c2430}
 #asi .abox.on{display:flex}
 #asi .ahd{background:var(--navy,#162843);color:#fff;padding:13px 16px;display:flex;justify-content:space-between;align-items:center}
 #asi .ahd b{font-size:16px;font-weight:600}#asi .ahd small{display:block;font-size:11px;color:var(--sky,#a8d4f0);font-weight:400}
@@ -48,7 +48,6 @@
 #asi a.wa{display:inline-block;background:#25d366;color:#fff;padding:9px 16px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;align-self:flex-start}
 #asi .aviso{font-size:11px;color:#7b8696;text-align:center;padding:0 10px 8px;background:#fff}
 </style>
-<button class="fab" id="asi-fab" aria-label="Abrir asistente"><i></i>${nombre}</button>
 <section class="abox" id="asi-box" aria-label="${nombre}">
  <div class="ahd"><div><b>${nombre}</b><small>${N.nombre} · demostración simulada</small></div><button id="asi-x" aria-label="Cerrar">✕</button></div>
  <div class="log" id="asi-log" aria-live="polite"></div>
@@ -146,10 +145,13 @@
   }
 
   q("asi-f").onsubmit=e=>{e.preventDefault();const i=q("asi-i");const v=i.value;i.value="";entrada(v)};
-  q("asi-fab").onclick=()=>{
-    q("asi-fab").style.display="none";q("asi-box").classList.add("on");
-    if(!log.children.length)bot(P.bienvenida||`Hola, soy el ${nombre.toLowerCase()} de ${N.nombre}. Puedo orientarle sobre trámites y ayudarle a contactar a la notaría. ¿Qué necesita?`,MENU);
+  function abrir(){
+    q("asi-box").classList.add("on");
+    if(!log.children.length)bot(P.bienvenida||`Hola, soy el ${nombre} de ${N.nombre}. Puedo orientarle sobre trámites y ayudarle a contactar a la notaría. ¿Qué necesita?`,MENU);
     setTimeout(()=>q("asi-i").focus(),50);
-  };
-  q("asi-x").onclick=()=>{q("asi-box").classList.remove("on");q("asi-fab").style.display=""};
+  }
+  q("asi-x").onclick=()=>q("asi-box").classList.remove("on");
+  window.abrirAsistente=abrir;
+  /* Cualquier elemento con data-asistente (botón del menú superior) abre el chat */
+  document.addEventListener("click",e=>{const t=e.target.closest("[data-asistente]");if(t){e.preventDefault();const n=document.getElementById("nav");if(n)n.classList.remove("open");abrir()}});
 })();

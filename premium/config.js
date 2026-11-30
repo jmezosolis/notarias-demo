@@ -49,7 +49,7 @@ window.CONFIG = {
 
   /* ---------- Módulos PREMIUM ---------- */
   premium: {
-    asistente: { nombre: "Asistente virtual", bienvenida: "" },   // simulado; bienvenida vacía = texto por defecto
+    asistente: { nombre: "Asistente IA", bienvenida: "" },   // simulado; bienvenida vacía = texto por defecto
     panel: { pin: "1234" }                                        // DEMO: cambiar. En producción: inicio de sesión real
   },
 
