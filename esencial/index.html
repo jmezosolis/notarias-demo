@@ -1,0 +1,127 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cotizador</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="top"><div class="in">
+  <a class="logo brand" href="#" id="brand-top" aria-label="Logo"></a>
+  <nav class="nav">
+    <a class="l" id="h-tel" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span id="h-tel-t"></span></a>
+    <a class="l" id="h-mail" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Escríbanos</a>
+    <a class="pill" id="h-sitio" href="#">Regresar al sitio</a>
+  </nav>
+</div></div>
+
+<section class="hero">
+  <div class="eyebrow" id="hero-eyebrow"></div>
+  <h1 id="hero-h1"></h1>
+  <p id="hero-p"></p>
+</section>
+
+<div class="wrap">
+  <div class="card">
+    <div class="stepper" aria-label="Progreso">
+      <div class="st on" id="t1"><i>1</i><span>Acto jurídico</span></div><div class="ln" id="l1"></div>
+      <div class="st" id="t2"><i>2</i><span>Parámetros</span></div><div class="ln" id="l2"></div>
+      <div class="st" id="t3"><i>3</i><span>Estimación</span></div>
+    </div>
+
+    <div class="body">
+      <div class="demo" id="demo" hidden>⚠ Versión de demostración: las tarifas son valores de ejemplo. Reemplácelas por las de la notaría en el archivo config.js.</div>
+
+      <!-- PASO 1 -->
+      <section id="p1">
+        <div class="paso">Paso 1 de 3</div>
+        <h2>¿Qué trámite desea cotizar?</h2>
+        <p class="hint">Seleccione el acto jurídico para obtener una estimación de costos.</p>
+        <div class="grid" id="actos"></div>
+      </section>
+
+      <!-- PASO 2 -->
+      <section id="p2" hidden>
+        <div class="paso">Paso 2 de 3</div>
+        <h2 id="t-acto"></h2>
+        <p class="hint">Complete los datos para calcular su estimación.</p>
+        <form id="fparams" novalidate>
+          <div id="campos"></div>
+          <div class="row">
+            <button type="button" class="btn ghost" id="back1">← Regresar</button>
+            <button type="submit" class="btn main">Calcular estimación →</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- PASO 3 -->
+      <section id="p3" hidden>
+        <div class="paso">Paso 3 de 3</div>
+        <h2>Su estimación</h2>
+        <p class="hint">Con base en los datos que proporcionó, este es su costo aproximado.</p>
+        <div class="total"><small>Total estimado</small><strong id="tot"></strong></div>
+        <div id="desglose" class="blur" aria-hidden="true"></div>
+
+        <form id="flead" novalidate>
+          <p class="q" style="margin-top:26px">Para ver el desglose completo, déjenos sus datos:</p>
+          <label class="lb" for="nom">Nombre completo</label><input class="f" id="nom" type="text" autocomplete="name">
+          <div class="err" id="e-nom"></div>
+          <label class="lb" for="tel">Teléfono</label><input class="f" id="tel" type="tel" autocomplete="tel" placeholder="10 dígitos">
+          <div class="err" id="e-tel"></div>
+          <label class="lb" for="mail">Correo electrónico</label><input class="f" id="mail" type="email" autocomplete="email">
+          <div class="err" id="e-mail"></div>
+          <label class="lb" for="cap" id="caplbl">Verificación</label><input class="f" id="cap" type="number" inputmode="numeric">
+          <div class="err" id="e-cap"></div>
+          <div class="chk"><input type="checkbox" id="priv"><label for="priv">He leído y acepto el <a href="#" id="avlink">Aviso de Privacidad</a>.</label></div>
+          <div class="err" id="e-priv"></div>
+          <div class="row">
+            <button type="button" class="btn ghost" id="back2">← Editar parámetros</button>
+            <button type="submit" class="btn main">Ver mi desglose completo →</button>
+          </div>
+        </form>
+
+        <div id="share" hidden>
+          <p class="q">Compartir con su cliente</p>
+          <div class="row btns" style="margin-top:8px">
+            <button class="btn wa" id="wa">WhatsApp</button>
+            <button class="btn ghost" id="em">Correo</button>
+            <button class="btn ghost" id="cp">Copiar</button>
+            <button class="btn ghost" id="nuevo">Cotizar otro trámite</button>
+          </div>
+          <p class="hint" id="msg-ok" style="margin:14px 0 0"></p>
+        </div>
+
+        <p class="legal">Los montos son estimaciones referenciales de carácter informativo y no constituyen una cotización formal. Pueden variar por avalúo, gestiones adicionales, variaciones en derechos e impuestos, condiciones particulares u otros factores. Los impuestos a cargo del vendedor o donante (ISR, cedular) no están incluidos.</p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="fg">
+    <div>
+      <div class="logo brand" id="brand-foot" style="margin-bottom:18px"></div>
+      <p id="f-desc"></p>
+    </div>
+    <div>
+      <h3>Contacto</h3>
+      <p id="f-dir"></p><p><a id="f-tel" href="#"></a></p><p><a id="f-mail" href="#"></a></p>
+    </div>
+    <div>
+      <h3>Horario</h3>
+      <p id="f-hor"></p><p><a id="f-aviso" href="#">Aviso de privacidad</a></p>
+    </div>
+  </div>
+  <div class="fb"><span id="f-copy"></span><div class="seal" id="f-seal"></div></div>
+</footer>
+
+<script src="config.js"></script>
+<script src="brand.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
